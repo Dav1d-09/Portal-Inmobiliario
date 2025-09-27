@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using PortalInmobiliario.Models; // 👈 muy importante
+using PortalInmobiliario.Models; 
 
 namespace PortalInmobiliario.Data
 {

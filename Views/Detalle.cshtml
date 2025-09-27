@@ -1,0 +1,36 @@
+@model PortalInmobiliario.Models.Inmueble
+
+@{
+    ViewData["Title"] = "Detalle del Inmueble";
+}
+
+<h2>@Model.Tipo en @Model.Ciudad</h2>
+
+<p><strong>Precio:</strong> @Model.Precio.ToString("C")</p>
+<p><strong>Dormitorios:</strong> @Model.Dormitorios</p>
+<p><strong>Dirección:</strong> @Model.Direccion</p>
+
+<a asp-controller="Reservas" asp-action="Create" asp-route-inmuebleId="@Model.Id" class="btn btn-primary">Agendar Visita</a>
+<a asp-action="Index">Volver al Catálogo</a>
+<div class="mt-4">
+    <a asp-controller="VisitasReservas" 
+       asp-action="Agendar" 
+       asp-route-inmuebleId="@Model.Id" 
+       class="btn btn-primary">
+        🗓️ Agendar Visita
+    </a>
+
+    @if (ViewBag.ReservaActiva == false)
+    {
+        <form asp-controller="VisitasReservas" asp-action="Reservar" method="post" style="display:inline;">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+            <button type="submit" class="btn btn-success">
+                💰 Reservar ahora
+            </button>
+        </form>
+    }
+    else
+    {
+        <div class="alert alert-warning mt-2">Ya existe una reserva activa para este inmueble.</div>
+    }
+</div>
